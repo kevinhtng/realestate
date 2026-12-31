@@ -3,7 +3,7 @@
   const rules = {
     name: [/^[\p{L}\p{M} ]+$/u, 'Use letters and spaces only. Numbers and symbols like ; : - ( ) are not allowed.'],
     email: [/^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/, 'Enter an email like name@example.com. Only letters, numbers and . _ + - @ are allowed.'],
-    phone: [/^\d{10}$/, 'Enter 10 digits only, like 8325551234. No spaces, dashes or parentheses.'],
+    phone: [/^\d{10}$/, 'Enter 10 digits only, like 8325253584. No spaces, dashes or parentheses.'],
     current_brokerage: [/^[\p{L}\p{M}\p{N} ]+$/u, 'Use letters, numbers and spaces only. Symbols are not allowed.']
   };
 
@@ -32,9 +32,35 @@
       return !error;
     }
 
-    form.addEventListener('submit', e => {
+    const button = form.querySelector('[type="submit"]');
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.style.cssText = 'margin-top:1rem;text-align:center';
+    button.after(status);
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
       const bad = boxes.filter(box => !check(box));
-      if (bad.length) { e.preventDefault(); bad[0].focus(); }
+      if (bad.length) {
+        status.textContent = 'Not sent. Please fix the message shown in red above.';
+        bad[0].focus();
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        status.textContent = 'Thank you! Your message was sent. I will be in touch.';
+        button.disabled = false;
+      } catch (err) {
+        form.submit(); /* fall back to Formspree's own page */
+      }
     });
   });
 })();
