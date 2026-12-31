@@ -38,6 +38,14 @@
     status.style.cssText = 'margin-top:1rem;text-align:center';
     button.after(status);
 
+    /* Coming back with the Back button: start with a clean form */
+    window.addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      form.reset();
+      button.disabled = false;
+      status.textContent = '';
+    });
+
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const bad = boxes.filter(box => !check(box));
