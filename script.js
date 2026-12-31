@@ -163,6 +163,9 @@ document.querySelectorAll('.service-toggle-btn').forEach(btn => {
 
 /* ---- Deals carousel ---- */
 const dealsData = [
+  { n: 68, url: "https://www.har.com/homedetail/9430-heflin-colony-dr-sugar-land-tx-77498/2454536?sid=11374626" },
+  { n: 67, url: "https://www.har.com/homedetail/0-jennings-creek-ct-fulshear-tx-77441/14453195?sid=11368254&cid=Kevinhnguyen" },
+  { n: 66, url: "https://www.har.com/homedetail/4322-spring-valley-rd-houston-tx-77041/3216351?sid=11183944&cid=Kevinhnguyen" },
   { n: 65, url: "https://www.har.com/homedetail/18251-river-sage-dr-houston-tx-77084/3713180?sid=11090994&cid=Kevinhnguyen" },
   { n: 64, url: "https://www.har.com/homedetail/608-oak-ln-cottonwood-shores-tx-78657/967652?sid=11090996&cid=Kevinhnguyen" },
   { n: 63, url: "https://www.har.com/homedetail/6920-flintlock-rd-d-houston-tx-77040/17630840?sid=11017582&cid=Kevinhnguyen" },
